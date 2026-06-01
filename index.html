@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Au Provençal — Restaurant méditerranéen à Charleroi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A96E;
+  --dark:#1A1108;
+  --warm:#F5F0E8;
+  --text:#3D2B1F;
+  --muted:#8C7B6B;
+  --border:#E8DFD0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:#fff;color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{background:var(--dark);padding:18px 60px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Playfair Display',serif;color:#fff;font-size:22px;letter-spacing:3px;text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--dark);padding:10px 24px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{background:var(--dark);padding:100px 60px 80px;text-align:center;position:relative;overflow:hidden;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.18) 0%, transparent 65%)}
+.hero::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:1px;height:60px;background:linear-gradient(to bottom, var(--gold), transparent)}
+.hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:7px 20px;margin-bottom:28px;position:relative;z-index:1}
+.hero h1{font-family:'Playfair Display',serif;color:#fff;font-size:62px;line-height:1.08;margin-bottom:10px;position:relative;z-index:1}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-sub{color:rgba(255,255,255,0.45);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:36px;position:relative;z-index:1}
+.hero-line{width:60px;height:1px;background:var(--gold);margin:0 auto 36px;position:relative;z-index:1}
+.hero p{color:rgba(255,255,255,0.65);font-size:16px;max-width:520px;margin:0 auto 44px;line-height:1.9;font-weight:300;position:relative;z-index:1}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-primary{background:var(--gold);color:var(--dark);padding:15px 36px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;text-decoration:none;transition:opacity .2s;display:inline-block}
+.btn-primary:hover{opacity:.85}
+.btn-outline{border:1px solid rgba(255,255,255,0.3);color:#fff;padding:15px 36px;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:transparent;cursor:pointer;text-decoration:none;transition:border-color .2s;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* STRIP */
+.strip{background:var(--gold);padding:16px 60px;display:flex;justify-content:center;gap:52px;flex-wrap:wrap}
+.strip-item{display:flex;align-items:center;gap:10px;color:var(--dark);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.strip-dot{width:4px;height:4px;background:var(--dark);border-radius:50%;opacity:.5}
+
+/* SECTIONS */
+.section{padding:80px 60px}
+.section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.section-title{font-family:'Playfair Display',serif;color:var(--text);font-size:42px;line-height:1.15;margin-bottom:10px}
+.section-title em{font-style:italic;color:var(--gold)}
+.divider{width:52px;height:2px;background:var(--gold);margin:22px 0}
+
+/* HISTOIRE */
+.histoire{display:flex;gap:64px;align-items:center}
+.histoire-img{width:320px;flex-shrink:0;background:var(--dark);height:360px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.histoire-year{font-family:'Playfair Display',serif;font-size:96px;color:rgba(201,169,110,0.12);font-weight:600;position:absolute;user-select:none;line-height:1}
+.histoire-img-label{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;position:relative;z-index:1;text-align:center}
+.histoire-img-label strong{display:block;font-family:'Playfair Display',serif;font-size:28px;color:#fff;letter-spacing:0;margin-top:6px;font-weight:400}
+.histoire-text p{color:var(--muted);font-size:15px;line-height:2;margin-bottom:18px;font-weight:300}
+.histoire-text strong{color:var(--text);font-weight:700}
+.stats{display:flex;gap:40px;margin-top:32px;padding-top:32px;border-top:1px solid var(--border)}
+.stat-num{font-family:'Playfair Display',serif;font-size:42px;color:var(--gold);display:block;line-height:1}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;display:block}
+
+/* MENU */
+.menu-bg{background:var(--warm)}
+.menu-intro{max-width:480px;margin-bottom:48px}
+.menu-intro p{color:var(--muted);font-size:14px;line-height:1.9;margin-top:16px;font-weight:300}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.menu-card{background:#fff;padding:32px 28px}
+.menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.menu-card h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--text)}
+.menu-tag{background:var(--dark);color:var(--gold);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;white-space:nowrap}
+.menu-items{list-style:none}
+.menu-items li{font-size:13px;color:var(--muted);padding:8px 0;border-bottom:1px dotted var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.menu-items li:last-child{border-bottom:none}
+.menu-items li .name{flex:1}
+.menu-items li .price{color:var(--gold);font-weight:700;font-size:13px;white-space:nowrap}
+.menu-note{margin-top:32px;font-size:12px;color:var(--muted);letter-spacing:.5px;font-style:italic}
+.menu-note span{color:var(--gold)}
+
+/* AVIS */
+.avis-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:20px}
+.avis-score{text-align:right}
+.avis-score-num{font-family:'Playfair Display',serif;font-size:52px;color:var(--gold);line-height:1}
+.avis-score-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.avis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:32px}
+.avis-card{border:1px solid var(--border);padding:28px}
+.stars{color:var(--gold);font-size:13px;margin-bottom:14px;letter-spacing:3px}
+.avis-card blockquote{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--text);line-height:1.75;margin-bottom:16px}
+.avis-author{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.avis-media{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.avis-badges{display:flex;gap:12px;flex-wrap:wrap}
+.badge{border:1px solid var(--border);padding:9px 18px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* EVENEMENTS */
+.events-bg{background:var(--dark)}
+.events-bg .section-title{color:#fff}
+.events-bg .section-label{color:var(--gold)}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:40px}
+.event-card{background:rgba(255,255,255,0.04);padding:32px 28px;border-top:2px solid transparent;transition:border-color .2s}
+.event-card:hover{border-color:var(--gold)}
+.event-date{font-family:'Playfair Display',serif;font-size:36px;color:var(--gold);line-height:1;margin-bottom:8px}
+.event-month{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:16px}
+.event-title{font-size:15px;color:#fff;font-weight:400;margin-bottom:10px}
+.event-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;font-weight:300}
+
+/* GROUPES */
+.groupes{display:flex;gap:64px;align-items:center}
+.groupes-text{flex:1}
+.groupes-img{width:340px;flex-shrink:0;background:var(--warm);height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px}
+.groupes-img p{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);text-align:center;line-height:1.4}
+.groupes-img span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.groupes-features{list-style:none;margin-top:24px}
+.groupes-features li{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--muted);display:flex;align-items:center;gap:12px;font-weight:300}
+.groupes-features li::before{content:'';width:6px;height:1px;background:var(--gold);flex-shrink:0}
+
+/* RESERVATION */
+.resa{background:var(--dark);padding:100px 60px;text-align:center;position:relative;overflow:hidden}
+.resa::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%, rgba(201,169,110,0.12) 0%, transparent 60%)}
+.resa h2{font-family:'Playfair Display',serif;color:#fff;font-size:52px;margin-bottom:12px;position:relative;z-index:1}
+.resa h2 em{color:var(--gold);font-style:italic}
+.resa-sub{color:rgba(255,255,255,0.45);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:52px;position:relative;z-index:1}
+.resa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:680px;margin:0 auto 48px;position:relative;z-index:1}
+.resa-info{background:rgba(255,255,255,0.05);padding:24px;text-align:center}
+.resa-info-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px}
+.resa-info-val{color:#fff;font-size:14px;font-weight:300;line-height:1.6}
+.resa-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.resa-note{color:rgba(255,255,255,0.3);font-size:11px;margin-top:24px;letter-spacing:.5px;position:relative;z-index:1}
+
+/* FOOTER */
+footer{background:#0D0802;padding:48px 60px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;gap:32px}
+.footer-logo{font-family:'Playfair Display',serif;color:rgba(255,255,255,0.5);font-size:20px;letter-spacing:3px;margin-bottom:12px}
+.footer-logo span{color:var(--gold)}
+.footer-tagline{color:rgba(255,255,255,0.25);font-size:11px;letter-spacing:1.5px;font-weight:300}
+.footer-col h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.footer-col a,.footer-col p{display:block;color:rgba(255,255,255,0.35);font-size:13px;margin-bottom:8px;text-decoration:none;font-weight:300;transition:color .2s}
+.footer-col a:hover{color:rgba(255,255,255,.65)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:rgba(255,255,255,0.2);font-size:11px}
+.footer-bottom span{color:rgba(201,169,110,0.5);font-size:11px}
+
+/* PREVIEW BANNER */
+.preview-banner{background:linear-gradient(135deg,#2a1a0a,#1A1108);border-bottom:2px solid var(--gold);padding:12px 60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.preview-banner p{color:rgba(255,255,255,0.7);font-size:12px;letter-spacing:.5px}
+.preview-banner p strong{color:var(--gold)}
+.preview-banner span{color:rgba(255,255,255,0.35);font-size:11px;font-style:italic}
+
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{padding:60px 24px 60px}
+  .hero h1{font-size:38px}
+  .section{padding:52px 24px}
+  .strip{gap:24px;padding:14px 24px}
+  .histoire{flex-direction:column}
+  .histoire-img{width:100%;height:200px}
+  .menu-grid{grid-template-columns:1fr}
+  .avis-grid{grid-template-columns:1fr}
+  .events-grid{grid-template-columns:1fr}
+  .groupes{flex-direction:column}
+  .groupes-img{width:100%}
+  .resa{padding:60px 24px}
+  .resa-grid{grid-template-columns:1fr;max-width:320px}
+  footer{padding:40px 24px}
+  .footer-top{flex-direction:column}
+  .preview-banner{padding:12px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- PREVIEW BANNER -->
+<div class="preview-banner">
+  <p><strong>Maquette non-officielle</strong> — Proposition de refonte pour Au Provençal · Charleroi</p>
+  <span>Créé par [Votre Nom] · [votre@email.com] · [votre numéro]</span>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Au <span>Provençal</span></a>
+  <div class="nav-links">
+    <a href="#histoire">Notre histoire</a>
+    <a href="#carte">La carte</a>
+    <a href="#evenements">Événements</a>
+    <a href="#groupes">Groupes</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#reservation" class="nav-cta">Réserver</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Depuis 1968 · Charleroi · Gault&amp;Millau 13/20</div>
+  <h1>Une cuisine qui <em>dure</em><br>depuis 55 ans</h1>
+  <div class="hero-sub">Restaurant méditerranéen &amp; traditionnel · Rue Puissant d'Agimont</div>
+  <div class="hero-line"></div>
+  <p>Au cœur de Charleroi, une adresse où la cuisine du Sud rencontre l'art de recevoir à la belge. Saveurs authentiques, produits frais, accueil chaleureux.</p>
+  <div class="hero-btns">
+    <a href="#reservation" class="btn-primary">Réserver une table</a>
+    <a href="#carte" class="btn-outline">Voir la carte</a>
+  </div>
+</section>
+
+<!-- STRIP DISTINCTIONS -->
+<div class="strip">
+  <div class="strip-item"><div class="strip-dot"></div>Gault &amp; Millau 13/20</div>
+  <div class="strip-item"><div class="strip-dot"></div>Guide du Routard</div>
+  <div class="strip-item"><div class="strip-dot"></div>Petit Futé</div>
+  <div class="strip-item"><div class="strip-dot"></div>Guide Delta</div>
+  <div class="strip-item"><div class="strip-dot"></div>4.6 ★ · 260 avis Google</div>
+</div>
+
+<!-- HISTOIRE -->
+<section class="section" id="histoire">
+  <div class="histoire">
+    <div class="histoire-img">
+      <div class="histoire-year">1968</div>
+      <div class="histoire-img-label">
+        Fondé en
+        <strong>1968</strong>
+      </div>
+    </div>
+    <div class="histoire-text">
+      <div class="section-label">Notre ADN</div>
+      <div class="section-title">Une institution<br><em>carolo</em> depuis plus<br>d'un demi-siècle</div>
+      <div class="divider"></div>
+      <p>Depuis 1968, <strong>Au Provençal</strong> traverse les décennies sans jamais trahir l'essentiel : une cuisine authentique, généreuse, qui marie les saveurs du Sud aux produits du terroir belge.</p>
+      <p>Contre vents, marées et travaux de Charleroi, le restaurant reste <strong>une valeur sûre</strong> — l'adresse incontournable de ceux qui savent où manger bien, que ce soit pour un déjeuner d'affaires ou un dîner en famille.</p>
+      <p>Trois cuisiniers passionnés perpétuent des recettes préservées depuis des décennies, enrichies d'une touche de modernité et de fraîcheur.</p>
+      <div class="stats">
+        <div><span class="stat-num">55+</span><span class="stat-label">Années d'existence</span></div>
+        <div><span class="stat-num">13</span><span class="stat-label">/ 20 Gault &amp; Millau</span></div>
+        <div><span class="stat-num">3</span><span class="stat-label">Cuisiniers en brigade</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTE -->
+<section class="section menu-bg" id="carte">
+  <div class="menu-intro">
+    <div class="section-label">Nos suggestions</div>
+    <div class="section-title">La carte du <em>moment</em></div>
+    <div class="divider"></div>
+    <p>Une carte courte, renouvelée régulièrement au fil des saisons et des arrivages. Inclus des options végétariennes, sans lactose et sans gluten.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-top">
+        <h3>Entrées</h3>
+        <span class="menu-tag">Printemps 2026</span>
+      </div>
+      <ul class="menu-items">
+        <li><span class="name">Œufs brouillés au saumon</span><span class="price">€18</span></li>
+        <li><span class="name">Œufs brouillés à la truffe</span><span class="price">€22</span></li>
+        <li><span class="name">Asperges blanches du pays</span><span class="price">€19</span></li>
+        <li><span class="name">Carpaccio de bœuf mariné</span><span class="price">€17</span></li>
+      </ul>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-top">
+        <h3>Plats</h3>
+      </div>
+      <ul class="menu-items">
+        <li><span class="name">Bar en croûte de sel</span><span class="price">€32</span></li>
+        <li><span class="name">Sole meunière</span><span class="price">€30</span></li>
+        <li><span class="name">Entrecôte irlandaise grillée</span><span class="price">€36</span></li>
+        <li><span class="name">Suggestions du jour</span><span class="price">—</span></li>
+      </ul>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-top">
+        <h3>Desserts</h3>
+      </div>
+      <ul class="menu-items">
+        <li><span class="name">Sabayon au marsala</span><span class="price">€10</span></li>
+        <li><span class="name">Petits choux choco chaud maison</span><span class="price">€9</span></li>
+        <li><span class="name">Sélection de fromages affinés</span><span class="price">€12</span></li>
+        <li><span class="name">Dessert du marché</span><span class="price">—</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="menu-note">La carte évolue au fil des arrivages — <span>consultez nos suggestions du jour</span> en réservant votre table.</p>
+</section>
+
+<!-- AVIS -->
+<section class="section">
+  <div class="avis-intro">
+    <div>
+      <div class="section-label">Ce qu'ils disent</div>
+      <div class="section-title">Une clientèle <em>fidèle</em><br>depuis des générations</div>
+    </div>
+    <div class="avis-score">
+      <div class="avis-score-num">4.6</div>
+      <div class="avis-score-label">★★★★★ sur Google · 260 avis</div>
+    </div>
+  </div>
+  <div class="avis-grid">
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Une adresse sûre, tranquille, sans risque. Une cuisine compréhensible, à des prix raisonnables. L'endroit est un classique qu'on espère éternel ou presque. »</blockquote>
+      <div class="avis-author">Eric Boschman</div>
+      <div class="avis-media">Moustique Magazine</div>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Off the beaten track and locals only — very authentic French and Belgian cuisine. Amazing food, great atmosphere and probably the best owners we have come across. »</blockquote>
+      <div class="avis-author">Visiteur international</div>
+      <div class="avis-media">Google Maps</div>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Outstanding, really! The food was excellent, the wine to die for, the service was just the way it should be. Very nice employees, very helpful. »</blockquote>
+      <div class="avis-author">Client régulier</div>
+      <div class="avis-media">Google Maps</div>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Depuis 1968, contre vents, marées et travaux, Au Provençal navigue, imperturbable. L'endroit est un classique qu'on espère éternel. »</blockquote>
+      <div class="avis-author">Guide gastronomique</div>
+      <div class="avis-media">Passiongastronomie.be</div>
+    </div>
+  </div>
+  <div class="avis-badges">
+    <div class="badge">★ Tripadvisor Excellence</div>
+    <div class="badge">★ Guide Delta</div>
+    <div class="badge">★ Guide du Routard</div>
+    <div class="badge">★ Petit Futé</div>
+    <div class="badge">★ Restaurant Guru 2025</div>
+    <div class="badge">★ Gault &amp; Millau 13/20</div>
+  </div>
+</section>
+
+<!-- ÉVÉNEMENTS -->
+<section class="section events-bg" id="evenements">
+  <div class="section-label">Agenda</div>
+  <div class="section-title" style="color:#fff">Nos <em>événements</em><br>à venir</div>
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-date">21</div>
+      <div class="event-month">Juin 2026</div>
+      <div class="event-title">Menu Fête de la Musique</div>
+      <div class="event-desc">Un menu spécial concocté pour l'occasion, en accord avec l'ambiance festive de la soirée.</div>
+    </div>
+    <div class="event-card">
+      <div class="event-date">14</div>
+      <div class="event-month">Juillet 2026</div>
+      <div class="event-title">Soirée Bastille — Menu Provençal</div>
+      <div class="event-desc">Retour aux origines avec un menu 100% Sud de la France pour célébrer la fête nationale.</div>
+    </div>
+    <div class="event-card">
+      <div class="event-date">Sept.</div>
+      <div class="event-month">2026</div>
+      <div class="event-title">Weekend à thème — Automne</div>
+      <div class="event-desc">Chaque mois, un weekend à thème pour découvrir de nouvelles saveurs régionales.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GROUPES -->
+<section class="section" id="groupes">
+  <div class="groupes">
+    <div class="groupes-text">
+      <div class="section-label">Privatisation &amp; Groupes</div>
+      <div class="section-title">Organisez votre<br><em>événement</em> chez nous</div>
+      <div class="divider"></div>
+      <ul class="groupes-features">
+        <li>Déjeuners et dîners d'affaires</li>
+        <li>Repas de famille — anniversaires, communions</li>
+        <li>Privatisation complète du restaurant</li>
+        <li>Menu sur-mesure selon vos souhaits</li>
+        <li>Capacité jusqu'à 60 couverts</li>
+        <li>Devis gratuit sous 24h</li>
+      </ul>
+      <div style="margin-top:32px">
+        <a href="#reservation" class="btn-primary">Demander un devis</a>
+      </div>
+    </div>
+    <div class="groupes-img">
+      <p>"Un cadre convivial pour vos moments qui comptent"</p>
+      <span>Rue Puissant d'Agimont 10 · 6000 Charleroi</span>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSERVATION -->
+<section class="resa" id="reservation">
+  <h2>Réservez votre <em>table</em></h2>
+  <div class="resa-sub">En ligne ou par téléphone — réponse garantie</div>
+  <div class="resa-grid">
+    <div class="resa-info">
+      <div class="resa-info-label">Jeudi</div>
+      <div class="resa-info-val">12h00 – 14h30<br>18h30 – 21h30</div>
+    </div>
+    <div class="resa-info">
+      <div class="resa-info-label">Vendredi &amp; Samedi</div>
+      <div class="resa-info-val">12h00 – 14h30<br>18h30 – 22h00</div>
+    </div>
+    <div class="resa-info">
+      <div class="resa-info-label">Téléphone</div>
+      <div class="resa-info-val">+32 71 31 28 37<br>+32 471 92 90 57</div>
+    </div>
+  </div>
+  <div class="resa-btns">
+    <a href="tel:+3271312837" class="btn-primary">Appeler pour réserver</a>
+    <a href="mailto:jcbarral@skynet.be" class="btn-outline">Envoyer un message</a>
+  </div>
+  <p class="resa-note">Lundi, Mardi, Mercredi &amp; Dimanche : fermé</p>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Au <span>Provençal</span></div>
+      <div class="footer-tagline">Restaurant méditerranéen · Charleroi depuis 1968</div>
+    </div>
+    <div class="footer-col">
+      <h4>Adresse</h4>
+      <p>Rue Puissant d'Agimont 10</p>
+      <p>6000 Charleroi, Belgique</p>
+      <p style="margin-top:8px">Parking Rive Gauche à 100m</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+3271312837">+32 71 31 28 37</a>
+      <a href="tel:+32471929057">+32 471 92 90 57</a>
+      <a href="mailto:jcbarral@skynet.be">jcbarral@skynet.be</a>
+    </div>
+    <div class="footer-col">
+      <h4>Suivre</h4>
+      <a href="https://www.facebook.com/restaurant-Au-Provençal-226309242625/" target="_blank">Facebook</a>
+      <a href="https://restoauprovencal.be" target="_blank">restoauprovencal.be</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Au Provençal · Tous droits réservés</p>
+    <span>Maquette réalisée par [Votre Nom]</span>
+  </div>
+</footer>
+
+</body>
+</html>
